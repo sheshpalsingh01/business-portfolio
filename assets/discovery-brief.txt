@@ -1,0 +1,11 @@
+Business workflow discovery brief
+
+1. What task takes time away from your team? Who does it today?
+2. What triggers the work, and what does a finished result look like?
+3. Which tools or documents does your team use at each step?
+4. Which decisions require a person to review or approve the result?
+5. Which errors, delays, or repeated steps cause the most difficulty?
+6. What example could you share using synthetic or redacted information?
+7. What outcome would make a small proof of concept worth pursuing?
+
+Contact name and preferred reply channel:

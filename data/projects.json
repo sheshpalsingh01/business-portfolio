@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "customer-support", "title": "Agentic AI Customer Support System", "category": "Customer support", "icon": "headset",
+    "status": "In development", "problem": "Support teams repeatedly answer the same policy questions, while unusual cases wait in the same queue.",
+    "solution": "An assistant that looks up approved answers and passes uncertain requests to a support specialist.",
+    "features": ["Search approved support articles", "Attach sources to draft replies", "Route exceptions with conversation context"],
+    "workflow": ["Receive a support question", "Retrieve a relevant policy", "Draft a sourced reply or escalate"],
+    "requirements": "Use only approved support material, cite the source, and provide a clear handoff when the answer is uncertain.",
+    "implementation": "The planned prototype pairs a small policy library with retrieval and a review queue. A specialist would approve outbound replies.",
+    "demonstration": "A synthetic policy question and an out-of-scope request will illustrate the answer and escalation paths.",
+    "evaluation": "Evaluation is pending. Reviewers will check source accuracy, answer completeness, and appropriate escalation.",
+    "limitations": "Customer-specific policies, permissions, and help-desk integrations still need validation.",
+    "next": "Prepare a synthetic policy library and review sample handoffs with a support lead.", "demoUrl": "", "videoUrl": ""
+  },
+  {
+    "slug": "lead-qualification", "title": "AI Lead Qualification and Follow-up Agent", "category": "Sales operations", "icon": "route",
+    "status": "In development", "problem": "Inbound inquiries arrive with uneven detail, leaving sales teams to qualify and route every lead by hand.",
+    "solution": "A qualification workflow that summarizes each inquiry and prepares a follow-up for review.",
+    "features": ["Extract requirements from inquiries", "Apply agreed qualification criteria", "Draft relevant follow-ups"],
+    "workflow": ["Read an inquiry", "Check fit and missing details", "Queue a draft for the sales owner"],
+    "requirements": "Keep qualification rules visible, flag incomplete information, and require a person to approve outreach.",
+    "implementation": "The proposed workflow uses a structured inquiry record, configurable fit criteria, and a review step before any CRM update.",
+    "demonstration": "Synthetic inquiries with complete, incomplete, and conflicting details will exercise the routing decisions.",
+    "evaluation": "Evaluation is pending. A reviewer will compare suggested routing and follow-up questions against an agreed rubric.",
+    "limitations": "Lead scoring depends on each business defining clear fit criteria and assigning an owner for exceptions.",
+    "next": "Agree on sample qualification rules and test draft follow-ups on synthetic inquiries.", "demoUrl": "", "videoUrl": ""
+  },
+  {
+    "slug": "document-processing", "title": "Intelligent Document Processing System", "category": "Document operations", "icon": "document",
+    "status": "In development", "problem": "Staff retype information from incoming documents into trackers and spend time chasing missing fields.",
+    "solution": "An extraction workflow that prepares structured records and flags incomplete fields for human review.",
+    "features": ["Extract agreed document fields", "Validate required values", "Prepare a reviewed export"],
+    "workflow": ["Receive a document", "Extract and validate fields", "Review exceptions and export"],
+    "requirements": "Preserve links to source documents, record missing fields, and support review before export.",
+    "implementation": "The proposed prototype maps document fields to a common schema and sends uncertain values to a reviewer.",
+    "demonstration": "Synthetic invoices with missing references and inconsistent dates will illustrate the review process.",
+    "evaluation": "Evaluation is pending. Field-level accuracy, missing-value detection, and export validity will be assessed.",
+    "limitations": "Unfamiliar layouts, scanned pages, and handwriting can require extra validation or manual entry.",
+    "next": "Select one document format, define the required fields, and assemble a synthetic evaluation set.", "demoUrl": "", "videoUrl": ""
+  }
+]
