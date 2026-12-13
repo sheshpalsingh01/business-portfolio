@@ -37,7 +37,16 @@ const status = p => `<span class="status">${esc(p.status)}</span>`;
 function projectCard(p,i,root='') {
   return `<article class="project">${miniDiagram(i % diagramIcons.length)}<div class="project-inner">${status(p)}<h3>${esc(p.title)}</h3><p>${esc(p.solution)}</p><div class="project-links"><a href="${root}${caseUrl(p)}">Read the ${esc(p.category.toLowerCase())} case study</a>${demoLinks(p)}</div></div></article>`;
 }
-const inquiry = `<section class="inquiry" id="contact"><div class="wrap contact-grid"><div>${kicker('Contact')}<h2>Discuss your business problem.</h2><p>Start with one repetitive task, the tools involved, and what a better outcome would look like.</p></div><div class="contact-actions">${contacts.length ? contacts.map(([url,label],i) => `<a class="${i===0?'button primary':'contact-link'}" href="${esc(url)}">${i===0?icon('chat'):''}${label==='LinkedIn'?'Discuss your project on LinkedIn':esc(label)}</a>`).join('') : '<a class="button primary" href="assets/discovery-brief.txt" download>'+icon('download')+'Download discovery brief</a><small>A short worksheet to prepare your inquiry.</small>'}</div></div></section>`;
+function worksheetDownload(root, compact=false) {
+  const href = root+'assets/discovery-worksheet.pdf';
+  if (compact) return `<a class="button primary" href="${href}" download>${icon('download')}Download discovery worksheet (PDF)</a>`;
+  return `<a class="worksheet-download" href="${href}" type="application/pdf" download>
+    <span class="iconbox">${icon('document')}</span>
+    <span><strong>Download the discovery worksheet</strong><small>Fillable PDF · 2 pages</small></span>
+    ${icon('download')}
+  </a>`;
+}
+const inquiry = `<section class="inquiry" id="contact"><div class="wrap contact-grid"><div>${kicker('Contact')}<h2>Discuss your business problem.</h2><p>Start with one repetitive task, the tools involved, and what a better outcome would look like.</p></div><div class="contact-actions">${contacts.length ? contacts.map(([url,label],i) => `<a class="${i===0?'button primary':'contact-link'}" href="${esc(url)}">${i===0?icon('chat'):''}${label==='LinkedIn'?'Discuss your project on LinkedIn':esc(label)}</a>`).join('') : worksheetDownload('',true)}</div></div></section>`;
 const home = `
 <section class="hero"><div class="wrap hero-inner"><div class="hero-copy">${kicker('AI engineering & automation')}<h1>AI Engineering <span>That Solves Real</span> <em>Business Problems.</em></h1><p class="intro">We build intelligent AI agents, knowledge assistants, and automated workflows that help businesses simplify operations and reduce repetitive work.</p><div class="hero-actions"><a class="button primary" href="contact/">${icon('chat')}Discuss Your Business Problem</a><a class="button secondary" href="solutions/">${icon('play')}Explore Working Solutions</a></div></div><figure class="hero-art"><img src="assets/architecture.svg" width="610" height="415" alt="Exploded engineering diagram showing agent logic above a workflow layer and a data layer."><figcaption><i aria-hidden="true"></i> SYSTEM ARCHITECTURE <b>/</b> EXPLODED VIEW</figcaption></figure></div></section>
 <section class="section services" id="services"><div class="wrap">${kicker('Our expertise')}<div class="section-heading"><h2>Engineering services</h2><p>Practical AI systems for the work that slows your business down.</p></div><div class="cards services-grid">${services.map(serviceCard).join('')}</div></div></section>
@@ -128,7 +137,7 @@ listing('contact/','Contact','Discuss your business workflow',
   'Tell us which task is slowing your team down, which tools it touches, and what a successful first pilot would need to demonstrate.',
   sectionWrap(`<div class="split"><div><h2>Start a conversation</h2><div class="contact-options">${contacts.map(([url,label])=>button(url,label==='LinkedIn'?'Discuss your project on LinkedIn':label)).join('')}</div></div><div class="reading">
   ${readingSection('What to include','<ul><li>The team that owns the task and what starts the workflow.</li><li>The source system, destination, and any approval that must stay with a person.</li><li>A redacted example of a good result and an exception you want to catch.</li></ul>')}
-  ${readingSection('What discovery will cover','<p>We can use those details to discuss constraints, available integration points, and a bounded proof of concept. Leave customer records and credentials out of your first message.</p>'+related('../assets/discovery-brief.txt','Download the discovery worksheet'))}</div></div>`));
+  ${readingSection('What discovery will cover','<p>We can use those details to discuss constraints, available integration points, and a bounded proof of concept. Leave customer records and credentials out of your first message.</p>'+worksheetDownload('../'))}</div></div>`));
 
 const sitePath = new URL(base).pathname;
 writeFileSync('404.html', shell({path:'404.html',title:'Page not found | '+business.name,description:'Find the portfolio, engineering services, and contact details.',error:true},

@@ -23,7 +23,7 @@ Open [the local preview](http://127.0.0.1:8000/). The generated HTML is included
 | `data/content.mjs` | Process and general FAQ |
 | `scripts/layout.mjs` | Shared head, metadata, breadcrumbs, navigation, and structured data |
 | `scripts/build.mjs` | Page generation, directories, sitemap, and crawler metadata |
-| `assets/` | Styles, navigation script, original architecture diagram, favicon, and social preview |
+| `assets/` | Styles, navigation script, original architecture diagram, favicon, social preview, and fillable discovery worksheet |
 | `CONTENT_TODO.md` | Missing business information and evidence needed for project updates |
 
 After updating content, regenerate the HTML and search metadata with Node.js 18 or later.
@@ -36,6 +36,8 @@ python3 scripts/check_site.py
 Commit the source and generated files together. The build writes the homepage, services, directories, business pages, articles, case studies, custom 404, sitemap, and robots.txt. Use a unique lowercase hyphenated slug for each project. When retiring a project, article, or service, remove its generated page as well. The checker flags stray HTML outside the sitemap.
 
 Keep optional contact and demo fields empty until the destination is ready. Demo links accept HTTPS URLs. Open each demo as a signed-out visitor before adding it. Update the described implementation, limitations, and evaluation results when project status changes. Replace the social preview image when the brand changes.
+
+To edit the downloadable worksheet, update `scripts/build_worksheet.py` and run it with Python and ReportLab installed. The site serves the checked-in `assets/discovery-worksheet.pdf` directly.
 
 ## Deploy on GitHub Pages
 
