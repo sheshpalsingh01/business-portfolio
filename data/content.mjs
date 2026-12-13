@@ -1,11 +1,3 @@
-export const services = [
-  {name:'Customer Support Automation', icon:'headset', intro:'Give customers timely answers and route complex requests to the right person.', problem:'Recurring questions crowd the support queue and slow down responses.', value:'A smaller queue of repetitive tickets and more time for cases that need a person.'},
-  {name:'Business Workflow Automation', icon:'route', intro:'Connect routine steps across your tools, from intake through approvals and handoffs.', problem:'Manual copying and missed handoffs make simple processes take longer.', value:'Less re-entry and a clear owner for each exception.'},
-  {name:'AI Agent Development', icon:'agent', intro:'Build task-specific agents that use your tools and work within clear boundaries.', problem:'Staff switch between applications to complete the same multi-step tasks.', value:'Repeatable execution, with human approval where decisions matter.'},
-  {name:'RAG and Knowledge Assistants', icon:'book', intro:'Find answers in approved documents, with references back to the original source.', problem:'Business knowledge is scattered across files, wikis, and shared drives.', value:'Faster access to the right guidance and a source employees can check.'},
-  {name:'API and System Integration', icon:'plug', intro:'Keep information moving between your existing business applications.', problem:'Disconnected systems leave teams working from different versions of a record.', value:'Fewer manual updates and more consistent information across tools.'},
-  {name:'AI Deployment and Maintenance', icon:'layers', intro:'Deploy your workflow with monitoring, review checkpoints, and a maintenance plan.', problem:'A promising prototype can become unreliable when data or tools change.', value:'Visibility into failures and a practical way to keep the workflow useful.'}
-];
 export const processSteps = [
   ['Discover','Map one business problem, the people involved, and the work it creates.'],
   ['Design','Agree on requirements, data access, success criteria, and review points.'],

@@ -25,28 +25,3 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-const navLinks = [...navigation.querySelectorAll('a')];
-if (document.querySelector('.hero')) {
-  const sections = navLinks.map(a => document.getElementById(a.hash.slice(1)));
-  let scheduled = false;
-  function updateCurrent() {
-    let current = 0;
-    for (let i = 1; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= window.innerHeight * .33) current = i;
-    }
-    navLinks.forEach((link,i) => {
-      if (i === current) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-    scheduled = false;
-  }
-  updateCurrent();
-  window.addEventListener('scroll', () => {
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(updateCurrent);
-    }
-  }, {passive:true});
-} else {
-  navigation.querySelector('[href$="#case-studies"]').setAttribute('aria-current','location');
-}

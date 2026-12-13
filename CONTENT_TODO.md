@@ -12,3 +12,10 @@
 The exact-name web search on 13 December 2026 returned no matches for Orvathread. The Verisign .com registry returned HTTP 404 for orvathread.com. This was a point-in-time check. Domain purchase and legal clearance are outstanding.
 
 Regenerate all pages after editing content with `node scripts/build.mjs`.
+
+## Search and conversion follow-up
+
+- Add the Search Console HTML verification token to `googleSiteVerification` when the owner creates the URL-prefix property. Follow SEO_SETUP.md to deploy, verify, submit the sitemap, and inspect production URLs.
+- Test the configured LinkedIn contact path using a prospective visitor’s account. The destination rejected anonymous automated validation with HTTP 999. A public inquiry email would give visitors another way to reach the studio.
+- Gather real query and inquiry data before revising the initial service intents. The n8n retry and voice booking guides are available now. Additional RAG, ROI, and human-review articles can follow when original examples are ready.
+- Before a voice pilot, establish the actual supported providers, languages, call destinations, consent process, escalation coverage, retention policy, and usage costs with the customer. Current pages describe design options.
